@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Software Factory — 2台のクラウドVMで構成するセルフホスト型AI開発基盤のシステム構成と設計方針。">
+<title>Software Factory | システム構成</title>
+<style>
+:root{color-scheme:light;--ink:#172b42;--muted:#526477;--line:#cdd8e4;--blue:#205b9e;--teal:#176c62;--paper:#fff;--bg:#f3f6fa;--orange:#9a571b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;overflow-wrap:anywhere}
+main{max-width:1320px;margin:auto;padding:48px 32px 56px}
+header{border-bottom:1px solid var(--line);padding:0 0 28px;margin-bottom:28px}
+.eyebrow{font-size:.78rem;letter-spacing:.15em;font-weight:750;color:var(--blue);text-transform:uppercase;margin:0 0 9px}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);letter-spacing:-.045em;line-height:1.13;margin:0 0 14px;font-weight:750}
+h2{font-size:1.35rem;line-height:1.4;margin:0 0 12px;letter-spacing:-.02em}
+h3{font-size:1.02rem;margin:0 0 6px}
+p{margin:0 0 12px}.lede{color:var(--muted);max-width:800px;font-size:1.03rem;margin-bottom:18px}
+.chips,.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.chip{font-size:.8rem;font-weight:650;border:1px solid var(--line);padding:3px 11px;border-radius:100px;background:var(--paper)}
+.section{margin-top:30px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.small{font-size:.85rem;color:var(--muted)}
+.figure{margin:0}.desktop{display:block;width:100%;height:auto;margin:8px auto 0}
+.desktop text{font-family:inherit;fill:var(--ink)}.desktop .label{font-size:19px;font-weight:700}.desktop .sub{font-size:14px;fill:var(--muted)}.desktop .tiny{font-size:13px;fill:var(--muted)}.desktop .zone{font-size:18px;font-weight:750}.desktop .zone-sub{font-size:13px;fill:var(--muted)}.desktop .node{fill:#fff;stroke:#b8c9db;stroke-width:1.5}.desktop .primary{fill:#edf4fc;stroke:#6293c7;stroke-width:1.5}.desktop .secure{fill:#edf7f4;stroke:#66a79a;stroke-width:1.5}.desktop .edge{fill:#fff5e9;stroke:#d0a16f;stroke-width:1.5}.desktop .boundary{fill:#f7faff;stroke:#9fb6cf;stroke-width:1.5}.desktop .cloud{fill:#f8fafc;stroke:#b7c7d9;stroke-width:1.5;stroke-dasharray:7 5}.desktop .flow{stroke:#50708e;stroke-width:2;fill:none;marker-end:url(#arrow)}.desktop .tls{stroke:#176c62;stroke-width:2.5;fill:none;marker-end:url(#arrow-tls)}.desktop .backup{stroke:#6b7788;stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#arrow-backup)}
+.legend{font-size:.82rem;color:var(--muted);padding:12px 0 0;border-top:1px solid #e4eaf1}.legend span{display:inline-flex;align-items:center;gap:7px}.swatch{width:26px;border-top:2px solid #50708e}.swatch.tls{border-color:var(--teal)}.swatch.backup{border-top:2px dashed #6b7788}.swatch.zone{height:14px;border:1px dashed #9fb6cf;background:#f7faff;border-radius:3px}
+figcaption{color:var(--muted);font-size:.83rem;margin-top:12px}
+.mobile{display:none}.stack{display:grid;gap:8px}.step{padding:12px 14px;background:#f4f7fb;border:1px solid var(--line);border-radius:8px}.step strong{display:block}.step small{display:block;color:var(--muted);line-height:1.5}.down{text-align:center;color:var(--blue);font-size:.82rem;font-weight:700;padding:2px}.mobile-zone{border:1px dashed #9fb6cf;background:#f7faff;border-radius:10px;padding:14px}.mobile-zone h3{margin-bottom:10px}.branches{display:grid;gap:8px;margin-top:12px}.branch{border-left:3px solid #9fb6cf;padding:7px 10px;background:#fff;font-size:.87rem}.branch strong{display:block}.tls-step{color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);background:var(--paper);padding:18px;border-radius:10px}.card p{color:var(--muted);font-size:.92rem;margin:0}.number{font-size:.75rem;letter-spacing:.08em;color:var(--blue);font-weight:750;margin-bottom:5px}.iactable{width:100%;border-collapse:collapse;font-size:.92rem}.iactable th,.iactable td{text-align:left;padding:12px;border-bottom:1px solid #e2e9f1;vertical-align:top}.iactable th{color:var(--ink);width:25%;font-weight:650}.iactable td{color:var(--muted)}.iactable tr:last-child>*{border-bottom:0}.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.status-grid .card{border-top:3px solid var(--teal)}.status-grid .planned{border-top-color:#b47b3d}.status-grid ul{margin:8px 0 0;padding-left:1.25rem;color:var(--muted);font-size:.91rem}.status-grid li+li{margin-top:5px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:15px;color:var(--muted);font-size:.8rem}
+@media(max-width:900px){main{padding:32px 20px}.desktop{display:none}.mobile{display:block}.grid{grid-template-columns:1fr}.panel{padding:18px}.status-grid{grid-template-columns:1fr}.legend{margin-top:14px}.iactable th,.iactable td{padding:10px 6px}}
+@media(max-width:420px){main{padding:24px 12px}.panel{padding:14px}.card{padding:14px}.chip{font-size:.74rem}.iactable th{width:32%}}
+@media print{body{background:white}main{padding:0;max-width:none}.desktop{display:block}.mobile{display:none}.panel,.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}.status-grid{grid-template-columns:1fr 1fr}header{padding-bottom:14px;margin-bottom:12px}.section{margin-top:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Infrastructure portfolio / System architecture</p>
+<h1>Software Factory</h1>
+<p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。標準OSSとInfrastructure as Codeを組み合わせ、制御系と開発実行環境を分離する。</p>
+<div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Ubuntu 24.04 LTS</span><span class="chip">Mastra Factory</span><span class="chip">Terraform + Ansible</span></div>
+</header>
+<section class="panel" aria-labelledby="architecture">
+<div class="section-head"><h2 id="architecture">01 / システム構成図</h2><span class="small">次期最小 IaC 設計・論理構成</span></div>
+<figure class="figure">
+<svg class="desktop" viewBox="0 0 1160 750" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="diagram-title">Software Factoryの論理システム構成</title>
+<desc id="diagram-desc">利用者はCloudflare AccessとTunnelを経由してControlのFactoryへアクセスする。FactoryはPostgreSQL、認証付き外部通信プロキシ、stunnelクライアントと接続する。相互TLSでRunnerのstunnelサーバーとRootless Dockerに接続し、標準Sandboxの外部通信はSquidと宛先制限を経由する。DBは暗号化してR2へ保全する。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#50708e"/></marker>
+<marker id="arrow-tls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#176c62"/></marker>
+<marker id="arrow-backup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7788"/></marker>
+</defs>
+<!-- Network and trust boundaries -->
+<rect class="cloud" x="16" y="144" width="1128" height="462" rx="14"/>
+<text class="zone" x="36" y="174">Oracle Cloud Infrastructure</text><text class="zone-sub" x="1118" y="173" text-anchor="end">VCN / NSG</text>
+<rect class="boundary" x="36" y="194" width="528" height="392" rx="10"/>
+<rect class="boundary" x="626" y="194" width="498" height="392" rx="10"/>
+<text class="zone" x="54" y="224">Control VM</text><text class="zone-sub" x="54" y="245">制御系 / Public subnet</text>
+<text class="zone" x="644" y="224">Runner VM</text><text class="zone-sub" x="644" y="245">実行系 / Private subnet</text>
+<!-- Directed paths, beneath the nodes -->
+<path class="flow" d="M182 53H224"/>
+<path class="flow" d="M335 91V130H255V268"/>
+<path class="flow" d="M365 306H400"/>
+<path class="flow" d="M170 344V420"/>
+<path class="flow" d="M300 344V380H420V420"/>
+<path class="tls" d="M544 306H646"/>
+<path class="flow" d="M796 306H832"/>
+<path class="flow" d="M968 344V400"/>
+<path class="flow" d="M968 474V511"/>
+<path class="backup" d="M170 506V654"/>
+<path class="flow" d="M420 506V654"/>
+<path class="flow" d="M968 567V654"/>
+<!-- External access -->
+<rect class="node" x="36" y="16" width="146" height="75" rx="9"/>
+<text class="label" x="109" y="46" text-anchor="middle">利用者</text><text class="sub" x="109" y="69" text-anchor="middle">Web UI</text>
+<rect class="edge" x="224" y="16" width="222" height="75" rx="9"/>
+<text class="label" x="335" y="46" text-anchor="middle">Cloudflare</text><text class="sub" x="335" y="69" text-anchor="middle">Access / Tunnel</text>
+<text class="tiny" x="470" y="46">認証された利用者のみ</text><text class="tiny" x="470" y="66">公開経路を制限</text>
+<!-- Control -->
+<rect class="primary" x="64" y="268" width="301" height="76" rx="8"/>
+<text class="label" x="214.5" y="299" text-anchor="middle">Mastra Factory</text><text class="sub" x="214.5" y="322" text-anchor="middle">ジョブ制御・標準認証 / localhost</text>
+<rect class="secure" x="400" y="268" width="144" height="76" rx="8"/>
+<text class="label" x="472" y="299" text-anchor="middle">stunnel</text><text class="sub" x="472" y="322" text-anchor="middle">専用 Unix socket</text>
+<rect class="node" x="64" y="420" width="212" height="86" rx="8"/>
+<text class="label" x="170" y="453" text-anchor="middle">PostgreSQL</text><text class="sub" x="170" y="477" text-anchor="middle">状態管理 / pgvector</text>
+<rect class="secure" x="306" y="420" width="228" height="86" rx="8"/>
+<text class="label" x="420" y="453" text-anchor="middle">Squid</text><text class="sub" x="420" y="477" text-anchor="middle">認証付き CONNECT proxy</text>
+<text class="tiny" x="64" y="555">専用サービスアカウント / DBの外部公開なし</text>
+<!-- Private management transport -->
+<rect x="557" y="275" width="76" height="22" rx="5" fill="#edf7f4"/>
+<text x="595" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#176c62">mTLS</text>
+<!-- Runner -->
+<rect class="secure" x="646" y="268" width="150" height="76" rx="8"/>
+<text class="label" x="721" y="299" text-anchor="middle">stunnel</text><text class="sub" x="721" y="322" text-anchor="middle">相互認証 / server</text>
+<rect class="primary" x="832" y="268" width="272" height="76" rx="8"/>
+<text class="label" x="968" y="298" text-anchor="middle">Rootless Docker</text><text class="sub" x="968" y="322" text-anchor="middle">BuildKit / 標準 Docker API</text>
+<rect class="node" x="832" y="400" width="272" height="74" rx="8"/>
+<text class="label" x="968" y="430" text-anchor="middle">Factory Sandbox</text><text class="sub" x="968" y="453" text-anchor="middle">非特権・分離された作業環境</text>
+<rect class="secure" x="832" y="511" width="272" height="56" rx="8"/>
+<text class="label" x="968" y="535" text-anchor="middle">Squid + nftables</text><text class="sub" x="968" y="554" text-anchor="middle">公開Webのみ / 宛先制限</text>
+<text class="tiny" x="646" y="419">実行環境の境界</text><text class="sub" x="646" y="443">・Rootless / seccomp</text><text class="sub" x="646" y="466">・資源制限</text><text class="sub" x="646" y="489">・内部宛先の拒否</text><text class="sub" x="646" y="512">・直接通信の制限</text>
+<!-- Off-host systems -->
+<text class="tiny" x="183" y="627">暗号化 dump</text><text class="tiny" x="433" y="627">許可されたサービス</text><text class="tiny" x="981" y="627">HTTP / HTTPS</text>
+<rect class="edge" x="64" y="654" width="212" height="75" rx="8"/>
+<text class="label" x="170" y="684" text-anchor="middle">Cloudflare R2</text><text class="sub" x="170" y="707" text-anchor="middle">DBバックアップ保全</text>
+<rect class="node" x="306" y="654" width="228" height="75" rx="8"/>
+<text class="label" x="420" y="684" text-anchor="middle">GitHub / OpenAI</text><text class="sub" x="420" y="707" text-anchor="middle">App / Subscription 認証</text>
+<rect class="node" x="832" y="654" width="272" height="75" rx="8"/>
+<text class="label" x="968" y="684" text-anchor="middle">公開インターネット</text><text class="sub" x="968" y="707" text-anchor="middle">Git / npm / PyPI / ドキュメント</text>
+</svg>
+<div class="mobile" aria-label="スマートフォン向け論理構成">
+<div class="stack">
+<div class="step"><strong>利用者</strong><small>Web UI</small></div>
+<div class="down">↓ 認証された接続</div>
+<div class="step"><strong>Cloudflare Access / Tunnel</strong><small>公開経路の制限</small></div>
+<div class="down">↓ HTTPS アクセス</div>
+<div class="mobile-zone"><h3>OCI / Control VM</h3>
+<div class="step"><strong>Mastra Factory</strong><small>標準認証・ジョブ制御 / localhost</small></div>
+<div class="branches"><div class="branch"><strong>→ PostgreSQL / pgvector</strong>状態管理 → 暗号化DB dump → Cloudflare R2</div><div class="branch"><strong>→ 認証付き Squid</strong>許可された GitHub / OpenAI への接続</div><div class="branch"><strong>→ stunnel client</strong>Factory 専用 Unix socket</div></div>
+</div>
+<div class="down tls-step">↓ プライベートネットワーク / 相互TLS</div>
+<div class="mobile-zone"><h3>OCI / Runner VM</h3><div class="stack">
+<div class="step"><strong>stunnel server</strong><small>相互認証・専用管理経路</small></div><div class="down">↓ Docker API</div>
+<div class="step"><strong>Rootless Docker / BuildKit</strong><small>非特権 / seccomp / 資源制限</small></div><div class="down">↓ 標準 Sandbox</div>
+<div class="step"><strong>Factory Sandbox</strong><small>隔離された開発・テスト環境</small></div><div class="down">↓ 外部通信</div>
+<div class="step"><strong>Squid + nftables</strong><small>公開Webのみ・内部宛先や直接通信の制限</small></div>
+</div></div>
+<div class="down">↓ HTTP / HTTPS</div>
+<div class="step"><strong>公開インターネット</strong><small>Git / npm / PyPI / ドキュメント</small></div>
+</div></div>
+<div class="legend" aria-label="凡例"><span><i class="swatch"></i>論理通信</span><span><i class="swatch tls"></i>相互TLS</span><span><i class="swatch backup"></i>バックアップ経路</span><span><i class="swatch zone"></i>管理・実行境界</span></div>
+<figcaption>目標構成の概要。実際のネットワークアドレス、認証情報、詳細なルールは公開資料に含めない。バックアップのR2保全は日次ローカルdumpとは別工程。</figcaption>
+</figure>
+</section>
+<section class="section" aria-labelledby="principles">
+<h2 id="principles">02 / 設計の考え方</h2>
+<div class="grid">
+<article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Factoryの状態・認証と、開発コードの実行を別のVMに配置する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
+<article class="card"><div class="number">02 — LEAST PRIVILEGE</div><h3>必要最小限の権限・通信</h3><p>Rootless Dockerと標準Sandboxを採用。プロキシによる公開Web通信と内部宛先制限を組み合わせ、認証情報や管理ソケットの共有を避ける。</p></article>
+<article class="card"><div class="number">03 — REPRODUCIBILITY</div><h3>宣言的な再構築を目指す</h3><p>クラウド資源はTerraform、ホストとアプリの設定はAnsibleに集約。標準OSSを優先し、独自処理と運用上の入口を減らす。</p></article>
+</div>
+</section>
+<section class="section panel" aria-labelledby="iac">
+<h2 id="iac">03 / Infrastructure as Code</h2>
+<table class="iactable"><tbody>
+<tr><th scope="row">Terraform</th><td>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</td></tr>
+<tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
+<tr><th scope="row">Mastra Factory</th><td>標準DockerFactorySandboxと固定した依存関係。独自の開発実行エンジンを設けない。</td></tr>
+<tr><th scope="row">GitHub Actions</th><td>コード・IaCの静的検証と回帰テスト。本番環境への自動デプロイは行わない。</td></tr>
+</tbody></table>
+</section>
+<section class="section" aria-labelledby="status">
+<div class="section-head"><h2 id="status">04 / 実装状況</h2><span class="small">2026年12月15日時点</span></div>
+<div class="status-grid">
+<article class="card"><h3>実機で確認済み</h3><ul><li>OCI上の2台構成と標準Rootless Docker</li><li>相互TLSによる管理API接続</li><li>公開Web通信・宛先制限・実行環境の分離に関する代表試験</li><li>Factory UIからの実リポジトリ読取・ARM64コマンド実行</li><li>暗号化DBバックアップと隔離DBへの復元試験</li></ul></article>
+<article class="card planned"><h3>設計済み・今後の実装／検証</h3><ul><li>最小IaC構成への再実装と旧通信経路の段階的な退役</li><li>空の環境からの完全再構築と再認証</li><li>依存パッケージ取得から実装・テスト・PRまでの実ジョブE2E</li><li>セッションと作業環境の対応・ライフサイクルの追加確認</li></ul></article>
+</div>
+</section>
+<footer>Software Factory / Architecture portfolio · 構成図は設計の説明用であり、稼働環境の設定値や秘密情報を示すものではありません。</footer>
+</main>
+</body>
+</html>
