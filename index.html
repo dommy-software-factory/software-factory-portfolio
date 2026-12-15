@@ -80,7 +80,6 @@ figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
 .purpose p:last-child,.evidence p:last-child{margin-bottom:0}
 .architecture-note{font-size:14px;color:var(--muted);margin-bottom:var(--space-2)}
 .learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
-.evidence{margin-top:var(--space-2)}
 .evidence p{color:var(--muted)}
 .number{font-size:14px;letter-spacing:.04em;color:var(--blue);font-weight:700;margin-bottom:var(--space-1)}
 .iactable{width:100%;border-collapse:collapse;font-size:16px}
@@ -115,15 +114,19 @@ footer p{margin:0 0 var(--space-1)}
 <h1>Software Factory</h1>
 <p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。<br>標準OSSとIaC (Infrastructure as Code) を組み合わせ、制御系と開発実行環境を分離する。</p>
 <div class="chips" aria-label="目標構成の主要技術"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Docker / Rootless Docker</span><span class="chip">Terraform + Ansible</span></div>
-<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#purpose">学習目的</a><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">技術構成と管理方針</a><a href="#learning">技術的課題と学び</a></nav>
+<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#purpose">学習目的</a><a href="#contribution">実務への応用</a><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">技術構成と管理方針</a><a href="#learning">技術的課題と学び</a></nav>
 </header>
 <section class="panel purpose" aria-labelledby="purpose">
 <h2 id="purpose">01 / 構築背景・学習目的</h2>
 <p>これまでの経験を基盤に、クラウドインフラやDevOps領域への理解を深めるため、個人開発としてSoftware Factoryの設計・構築に取り組んでいる。</p>
 <p>個別の技術習得にとどまらず、ネットワーク、コンテナ、認証、IaC、CI/CDを組み合わせた実践を通じて、インフラの設計・構築・運用に関する知識を体系化する。AIによる開発作業を安全に実行できる基盤を題材に、技術選定から検証、改善までを継続して学習している。</p>
 </section>
+<section class="section panel evidence" aria-labelledby="contribution">
+<h2 id="contribution">02 / 実務への応用と継続的な学習</h2>
+<p>個人開発を通じて培ったLinux、ネットワーク、コンテナ、IaCの知識を活かし、環境構築や設定変更、障害の原因調査、運用の自動化といった業務に貢献したい。未知の技術や課題に対しても、公式ドキュメントや技術仕様を調査し、実環境での検証を通じて理解を深める姿勢を大切にしている。今後も実務を通じて知識と経験を積み重ね、安定性・セキュリティ・保守性を意識したインフラの構築・運用に貢献できるよう、継続的に学習していく。</p>
+</section>
 <section class="section panel" aria-labelledby="architecture">
-<div class="section-head"><h2 id="architecture">02 / システム構成図</h2><span class="small">目標構成</span></div>
+<div class="section-head"><h2 id="architecture">03 / システム構成図</h2><span class="small">目標構成</span></div>
 <p class="architecture-note">構成図は今後の設計を含む目標構成を示す。現在はUbuntu上で稼働しており、Oracle Linuxへの移行、Control側のコンテナ化、本番自動デプロイは今後の取り組みとする。</p>
 <figure class="figure">
 <svg class="desktop" viewBox="0 0 1160 750" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
@@ -245,7 +248,7 @@ footer p{margin:0 0 var(--space-1)}
 </figure>
 </section>
 <section class="section" aria-labelledby="principles">
-<h2 id="principles">03 / 設計の考え方</h2>
+<h2 id="principles">04 / 設計の考え方</h2>
 <div class="grid">
 <article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Control VMではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させ、開発コードは別のRunner VMのRootless Dockerで実行する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
 <article class="card"><div class="number">02 — LEAST PRIVILEGE</div><h3>必要最小限の権限・通信</h3><p>Rootless Dockerと標準Sandboxを採用。プロキシによる公開Web通信と内部宛先制限を組み合わせ、認証情報や管理ソケットの共有を避ける。</p></article>
@@ -253,7 +256,7 @@ footer p{margin:0 0 var(--space-1)}
 </div>
 </section>
 <section class="section panel" aria-labelledby="iac">
-<h2 id="iac">04 / 技術構成と管理方針</h2>
+<h2 id="iac">05 / 技術構成と管理方針</h2>
 <table class="iactable"><tbody>
 <tr><th scope="row">Terraform</th><td>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</td></tr>
 <tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約し、Docker Engine、コンテナ設定、Rootless Dockerなどの実行環境も管理する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
@@ -264,7 +267,7 @@ footer p{margin:0 0 var(--space-1)}
 </section>
 
 <section class="section" aria-labelledby="learning">
-<h2 id="learning">05 / 技術的課題と学び</h2>
+<h2 id="learning">06 / 技術的課題と学び</h2>
 <div class="learning-grid">
 <article class="card">
 <div class="number">01 — NETWORK &amp; TLS</div>
@@ -286,10 +289,6 @@ footer p{margin:0 0 var(--space-1)}
 <h3>リソース制約と運用設計</h3>
 <p>OCIの無料枠を活用し、各1 OCPU・4 GB RAMのVM 2台で制御系と実行系を構築。PostgreSQLの暗号化バックアップと隔離環境への復元を検証し、限られたリソースでの運用とデータ保全を学んだ。</p>
 </article>
-</div>
-<div class="panel evidence">
-<h3>実務への応用と継続的な学習</h3>
-<p>個人開発を通じて培ったLinux、ネットワーク、コンテナ、IaCの知識を活かし、環境構築や設定変更、障害の原因調査、運用の自動化といった業務に貢献したい。未知の技術や課題に対しても、公式ドキュメントや技術仕様を調査し、実環境での検証を通じて理解を深める姿勢を大切にしている。今後も実務を通じて知識と経験を積み重ね、安定性・セキュリティ・保守性を意識したインフラの構築・運用に貢献できるよう、継続的に学習していく。</p>
 </div>
 </section>
 
