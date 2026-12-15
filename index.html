@@ -46,11 +46,15 @@ p{margin:0 0 var(--space-2)}
 .desktop .boundary{fill:#f7f8fc;stroke:#949494;stroke-width:1.5}
 .desktop .cloud{fill:#fafafa;stroke:#767676;stroke-width:1.5;stroke-dasharray:7 5}
 .desktop .flow{stroke:#4d4d4d;stroke-width:2;fill:none;marker-end:url(#arrow)}
-.desktop .tls{stroke:var(--teal);stroke-width:2.5;fill:none;marker-end:url(#arrow-tls)}
+.desktop .tls{stroke:var(--teal);stroke-width:3;stroke-dasharray:9 3 2 3;fill:none;marker-end:url(#arrow-tls)}
 .desktop .backup{stroke:#767676;stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#arrow-backup)}
 .legend{font-size:14px;color:var(--muted);padding:var(--space-2) 0 0;border-top:1px solid var(--line)}
 .legend span{display:inline-flex;align-items:center;gap:var(--space-1)}
-.swatch{width:24px;border-top:2px solid #4d4d4d}.swatch.tls{border-color:var(--teal)}.swatch.backup{border-top:2px dashed #767676}.swatch.zone{height:16px;border:1px dashed #767676;background:#f7f8fc;border-radius:2px}
+.legend-swatch{display:block;width:44px;height:16px;flex:none;overflow:visible}
+.legend-swatch .logical{stroke:#4d4d4d;stroke-width:2}
+.legend-swatch .mutual-tls{stroke:var(--teal);stroke-width:3;stroke-dasharray:9 3 2 3}
+.legend-swatch .backup-line{stroke:#767676;stroke-width:2;stroke-dasharray:6 5}
+.legend-swatch .zone-boundary{fill:#f7f8fc;stroke:#767676;stroke-dasharray:4 3}
 figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
 .mobile{display:none}.stack{display:grid;gap:var(--space-1)}
 .step{padding:var(--space-2);background:#fff;border:1px solid #949494;border-radius:4px}
@@ -188,7 +192,12 @@ footer p{margin:0 0 var(--space-1)}
 <div class="down">↓ HTTP / HTTPS</div>
 <div class="step"><strong>公開インターネット</strong><small>Git / npm / PyPI / ドキュメント</small></div>
 </div></div>
-<div class="legend" aria-label="凡例"><span><i class="swatch"></i>論理通信</span><span><i class="swatch tls"></i>相互TLS</span><span><i class="swatch backup"></i>バックアップ経路</span><span><i class="swatch zone"></i>管理・実行境界</span></div>
+<div class="legend" aria-label="凡例">
+<span><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="logical" d="M1 8H43" fill="none"/></svg>論理通信</span>
+<span><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="mutual-tls" d="M1 8H43" fill="none"/></svg>相互TLS</span>
+<span><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="backup-line" d="M1 8H43" fill="none"/></svg>バックアップ経路</span>
+<span><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><rect class="zone-boundary" x="5" y="1" width="34" height="14" rx="2"/></svg>管理・実行境界</span>
+</div>
 <figcaption>目標構成の概要。実際のネットワークアドレス、認証情報、詳細なルールは公開資料に含めない。バックアップのR2保全は日次ローカルdumpとは別工程。</figcaption>
 </figure>
 </section>
