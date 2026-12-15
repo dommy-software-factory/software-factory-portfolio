@@ -69,17 +69,17 @@ figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
 .iactable th,.iactable td{text-align:left;padding:var(--space-2);border-bottom:1px solid var(--line);vertical-align:top}
 .iactable th{color:var(--ink);width:25%;font-weight:700;background:#f5f5f5}
 .iactable td{color:var(--ink)}.iactable tr:last-child>*{border-bottom:0}
-.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
-.status-grid .card{border-top:4px solid var(--teal)}.status-grid .planned{border-top-color:#ad7a35}
-.status-grid ul{margin:var(--space-1) 0 0;padding-left:1.25rem;color:var(--muted);font-size:16px}
-.status-grid li+li{margin-top:var(--space-1)}
+
+
+
+
 footer{border-top:1px solid var(--line);margin-top:var(--space-6);padding-top:var(--space-2);color:var(--muted);font-size:14px}
 footer p{margin:0 0 var(--space-1)}
 @media(max-width:959px){
   main{padding:var(--space-4) var(--space-2) var(--space-6)}
   h1{font-size:32px}h2{font-size:22px}
   .desktop{display:none}.mobile{display:block}
-  .grid,.status-grid{grid-template-columns:1fr;gap:var(--space-2)}
+  .grid,
   .panel,.card{padding:var(--space-2)}
   .section{margin-top:var(--space-4)}
   .legend{margin-top:var(--space-2)}
@@ -87,17 +87,17 @@ footer p{margin:0 0 var(--space-1)}
   .iactable th{width:32%;overflow-wrap:anywhere}
   .toc{gap:8px 16px}
 }
-@media print{body{background:white}main{padding:0;max-width:none}.desktop{display:block}.mobile{display:none}.panel,.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}.status-grid{grid-template-columns:1fr 1fr}.section{margin-top:16px}.toc{display:none}}
+@media print{body{background:white}main{padding:0;max-width:none}.desktop{display:block}.mobile{display:none}.panel,.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}.section{margin-top:16px}.toc{display:none}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<p class="eyebrow">Infrastructure portfolio / System architecture</p>
+<p class="eyebrow">System architecture</p>
 <h1>Software Factory</h1>
 <p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。標準OSSとInfrastructure as Codeを組み合わせ、制御系と開発実行環境を分離する。</p>
 <div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Ubuntu 24.04 LTS</span><span class="chip">Mastra Factory</span><span class="chip">Terraform + Ansible</span></div>
-<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">Infrastructure as Code</a><a href="#status">実装状況</a></nav>
+<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">Infrastructure as Code</a></nav>
 </header>
 <section class="panel" aria-labelledby="architecture">
 <div class="section-head"><h2 id="architecture">01 / システム構成図</h2><span class="small">次期最小 IaC 設計・論理構成</span></div>
@@ -209,13 +209,7 @@ footer p{margin:0 0 var(--space-1)}
 <tr><th scope="row">GitHub Actions</th><td>コード・IaCの静的検証と回帰テスト。本番環境への自動デプロイは行わない。</td></tr>
 </tbody></table>
 </section>
-<section class="section" aria-labelledby="status">
-<div class="section-head"><h2 id="status">04 / 実装状況</h2><span class="small">2026年12月15日時点</span></div>
-<div class="status-grid">
-<article class="card"><h3>実機で確認済み</h3><ul><li>OCI上の2台構成と標準Rootless Docker</li><li>相互TLSによる管理API接続</li><li>公開Web通信・宛先制限・実行環境の分離に関する代表試験</li><li>Factory UIからの実リポジトリ読取・ARM64コマンド実行</li><li>暗号化DBバックアップと隔離DBへの復元試験</li></ul></article>
-<article class="card planned"><h3>設計済み・今後の実装／検証</h3><ul><li>最小IaC構成への再実装と旧通信経路の段階的な退役</li><li>空の環境からの完全再構築と再認証</li><li>依存パッケージ取得から実装・テスト・PRまでの実ジョブE2E</li><li>セッションと作業環境の対応・ライフサイクルの追加確認</li></ul></article>
-</div>
-</section>
+
 <footer><p>Software Factory / Architecture portfolio</p><p>構成図は設計の説明用であり、稼働環境の設定値や秘密情報を示すものではありません。</p><p>デザイン参考：<a href="https://design.digital.go.jp/dads/">デジタル庁デザインシステムβ版</a>（基本デザインを参考に独自のスタイルを適用）</p></footer>
 </main>
 </body>
