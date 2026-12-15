@@ -106,7 +106,7 @@ footer p{margin:0 0 var(--space-1)}
 <p class="eyebrow">System architecture</p>
 <h1>Software Factory</h1>
 <p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。<br>標準OSSとIaC (Infrastructure as Code) を組み合わせ、制御系と開発実行環境を分離する。</p>
-<div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Terraform + Ansible</span></div>
+<div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Rootless Docker</span><span class="chip">Terraform + Ansible</span></div>
 <nav class="toc" aria-label="ページ内ナビゲーション"><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">IaC</a></nav>
 </header>
 <section class="panel" aria-labelledby="architecture">
@@ -229,7 +229,7 @@ footer p{margin:0 0 var(--space-1)}
 <section class="section" aria-labelledby="principles">
 <h2 id="principles">02 / 設計の考え方</h2>
 <div class="grid">
-<article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Factoryの状態・認証と、開発コードの実行を別のVMに配置する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
+<article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Factoryの状態・認証と、開発コードの実行をRootless Dockerで隔離し、別のVMに配置する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
 <article class="card"><div class="number">02 — LEAST PRIVILEGE</div><h3>必要最小限の権限・通信</h3><p>Rootless Dockerと標準Sandboxを採用。プロキシによる公開Web通信と内部宛先制限を組み合わせ、認証情報や管理ソケットの共有を避ける。</p></article>
 <article class="card"><div class="number">03 — REPRODUCIBILITY</div><h3>宣言的な再構築を目指す</h3><p>クラウド資源はTerraform、ホストとアプリの設定はAnsibleに集約。標準OSSを優先し、独自処理と運用上の入口を減らす。</p></article>
 </div>
@@ -238,8 +238,9 @@ footer p{margin:0 0 var(--space-1)}
 <h2 id="iac">03 / IaC</h2>
 <table class="iactable"><tbody>
 <tr><th scope="row">Terraform</th><td>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</td></tr>
-<tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
-<tr><th scope="row">Mastra Factory</th><td>標準DockerFactorySandboxと固定した依存関係。独自の開発実行エンジンを設けない。</td></tr>
+<tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約し、Rootless Dockerなどの実行環境も管理する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
+<tr><th scope="row">Mastra Factory</th><td>標準DockerFactorySandboxを通じてDocker上の開発ジョブを制御する。独自の開発実行エンジンを設けない。</td></tr>
+<tr><th scope="row">Docker / BuildKit</th><td>Runner上のRootless Dockerで開発・テスト用コンテナを実行し、BuildKitでイメージを構築する。構成と依存関係はIaCで管理する。</td></tr>
 <tr><th scope="row">GitHub Actions</th><td>コード・IaCの静的検証と回帰テスト、および本番環境への自動デプロイを行う。</td></tr>
 </tbody></table>
 </section>
