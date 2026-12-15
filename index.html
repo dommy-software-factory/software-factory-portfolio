@@ -34,20 +34,20 @@ p{margin:0 0 var(--space-2)}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2);flex-wrap:wrap}
 .small{font-size:14px;color:var(--muted)}
 .figure{margin:0}.desktop{display:block;width:100%;height:auto;margin:var(--space-1) auto 0}
-.desktop text{font-family:inherit;fill:var(--ink);letter-spacing:0}
-.desktop .label{font-size:19px;font-weight:700}
-.desktop .sub{font-size:14px;fill:var(--muted)}
-.desktop .tiny{font-size:13px;fill:var(--muted)}
-.desktop .zone{font-size:18px;font-weight:700}.desktop .zone-sub{font-size:13px;fill:var(--muted)}
-.desktop .node{fill:#fff;stroke:#949494;stroke-width:1.5}
-.desktop .primary{fill:#e8efff;stroke:#3460fb;stroke-width:1.5}
-.desktop .secure{fill:#f1f8f6;stroke:#549288;stroke-width:1.5}
-.desktop .edge{fill:#f5f5f5;stroke:#949494;stroke-width:1.5}
-.desktop .boundary{fill:#f7f8fc;stroke:var(--boundary-color);stroke-width:1.5;stroke-dasharray:4 3}
-.desktop .cloud{fill:#fafafa;stroke:var(--boundary-color);stroke-width:1.5;stroke-dasharray:7 5}
-.desktop .flow{stroke:var(--flow-color);stroke-width:2;fill:none;marker-end:url(#arrow)}
-.desktop .tls{stroke:var(--tls-color);stroke-width:3;stroke-dasharray:9 3 2 3;fill:none;marker-end:url(#arrow-tls)}
-.desktop .backup{stroke:var(--backup-color);stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#arrow-backup)}
+:is(.desktop,.mobile-diagram) text{font-family:inherit;fill:var(--ink);letter-spacing:0}
+:is(.desktop,.mobile-diagram) .label{font-size:19px;font-weight:700}
+:is(.desktop,.mobile-diagram) .sub{font-size:14px;fill:var(--muted)}
+:is(.desktop,.mobile-diagram) .tiny{font-size:13px;fill:var(--muted)}
+:is(.desktop,.mobile-diagram) .zone{font-size:18px;font-weight:700}:is(.desktop,.mobile-diagram) .zone-sub{font-size:13px;fill:var(--muted)}
+:is(.desktop,.mobile-diagram) .node{fill:#fff;stroke:#949494;stroke-width:1.5}
+:is(.desktop,.mobile-diagram) .primary{fill:#e8efff;stroke:#3460fb;stroke-width:1.5}
+:is(.desktop,.mobile-diagram) .secure{fill:#f1f8f6;stroke:#549288;stroke-width:1.5}
+:is(.desktop,.mobile-diagram) .edge{fill:#f5f5f5;stroke:#949494;stroke-width:1.5}
+:is(.desktop,.mobile-diagram) .boundary{fill:#f7f8fc;stroke:var(--boundary-color);stroke-width:1.5;stroke-dasharray:4 3}
+:is(.desktop,.mobile-diagram) .cloud{fill:#fafafa;stroke:var(--boundary-color);stroke-width:1.5;stroke-dasharray:7 5}
+:is(.desktop,.mobile-diagram) .flow{stroke:var(--flow-color);stroke-width:2;fill:none;marker-end:url(#arrow)}
+:is(.desktop,.mobile-diagram) .tls{stroke:var(--tls-color);stroke-width:3;stroke-dasharray:9 3 2 3;fill:none;marker-end:url(#arrow-tls)}
+:is(.desktop,.mobile-diagram) .backup{stroke:var(--backup-color);stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#arrow-backup)}
 .legend{font-size:14px;color:var(--muted);padding:var(--space-2) 0 0;border-top:1px solid var(--line)}
 .legend span{display:inline-flex;align-items:center;gap:var(--space-1)}
 .legend .legend-logical{color:var(--flow-color)}
@@ -61,22 +61,16 @@ p{margin:0 0 var(--space-2)}
 .legend-swatch .backup-line{stroke:var(--backup-color);stroke-width:2;stroke-dasharray:6 5}
 .legend-swatch .zone-boundary{fill:#f7f8fc;stroke:var(--boundary-color);stroke-dasharray:4 3}
 figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
-.mobile{display:none}.stack{display:grid;gap:var(--space-1)}
-.step{padding:var(--space-2);background:#fff;border:1px solid #949494;border-radius:4px}
-.step strong{display:block;font-weight:700}.step small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
-.down{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;color:#4d4d4d;font-size:14px;font-weight:500;padding:2px 0}
-.mobile-link{width:16px;height:44px;flex:none;overflow:visible}
-.mobile-link.logical{stroke:var(--flow-color);stroke-width:2}
-.mobile-link.mutual-tls{stroke:var(--tls-color);stroke-width:3}
-.mobile-link.mutual-tls .link-shaft{stroke-dasharray:9 3 2 3}
-.mobile-link.backup-line{stroke:var(--backup-color);stroke-width:2}
-.mobile-link.backup-line .link-shaft{stroke-dasharray:6 5}
-.mobile-link .link-tip{stroke-linecap:round;stroke-linejoin:round}
-.mobile-zone{border:1px dashed var(--boundary-color);background:#f7f8fc;border-radius:8px;padding:var(--space-2)}
-.mobile-zone h3{margin-bottom:var(--space-2)}
-.branches{display:grid;gap:var(--space-1);margin-top:var(--space-2)}
-.branch{display:grid;gap:8px;padding:0;background:transparent;font-size:14px}
-.branch strong{display:block}.tls-step{color:var(--teal)}
+.mobile-diagram{display:none;width:100%;max-width:440px;height:auto;margin:8px auto 0}
+.mobile-diagram .label{font-size:13px}
+.mobile-diagram .sub{font-size:9px}
+.mobile-diagram .zone{font-size:12px}
+.mobile-diagram .zone-sub{font-size:10px}
+.mobile-diagram .tiny{font-size:9px}
+.mobile-diagram .tls-label{font-size:12px;font-weight:700;fill:var(--tls-color)}
+.mobile-diagram .flow{stroke-width:1.7;marker-end:url(#mobile-arrow)}
+.mobile-diagram .tls{stroke-width:2.5;marker-end:url(#mobile-arrow-tls)}
+.mobile-diagram .backup{stroke-width:1.7;marker-end:url(#mobile-arrow-backup)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .card{border:1px solid var(--line);background:var(--paper);padding:var(--space-3);border-radius:8px}
 .card p{color:var(--muted);font-size:16px;margin:0}
@@ -94,8 +88,8 @@ footer p{margin:0 0 var(--space-1)}
 @media(max-width:959px){
   main{padding:var(--space-4) var(--space-2) var(--space-6)}
   h1{font-size:32px}h2{font-size:22px}
-  .desktop{display:none}.mobile{display:block}
-  .grid,
+  .desktop{display:none}.mobile-diagram{display:block}
+  .grid{grid-template-columns:1fr;gap:var(--space-2)}
   .panel,.card{padding:var(--space-2)}
   .section{margin-top:var(--space-4)}
   .legend{margin-top:var(--space-2)}
@@ -103,7 +97,7 @@ footer p{margin:0 0 var(--space-1)}
   .iactable th{width:32%;overflow-wrap:anywhere}
   .toc{gap:8px 16px}
 }
-@media print{body{background:white}main{padding:0;max-width:none}.desktop{display:block}.mobile{display:none}.panel,.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}.section{margin-top:16px}.toc{display:none}}
+@media print{body{background:white}main{padding:0;max-width:none}.desktop{display:block}.mobile-diagram{display:none}.panel,.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}.section{margin-top:16px}.toc{display:none}}
 </style>
 </head>
 <body>
@@ -134,18 +128,18 @@ footer p{margin:0 0 var(--space-1)}
 <text class="zone" x="54" y="224">Control VM</text><text class="zone-sub" x="54" y="245">制御系 / Public subnet</text>
 <text class="zone" x="644" y="224">Runner VM</text><text class="zone-sub" x="644" y="245">実行系 / Private subnet</text>
 <!-- Directed paths, beneath the nodes -->
-<path class="flow" d="M182 53H224"/>
-<path class="flow" d="M335 91V130H255V268"/>
-<path class="flow" d="M365 306H400"/>
-<path class="flow" d="M170 344V420"/>
-<path class="flow" d="M300 344V380H420V420"/>
-<path class="tls" d="M544 306H646"/>
-<path class="flow" d="M796 306H832"/>
-<path class="flow" d="M968 344V400"/>
-<path class="flow" d="M968 474V511"/>
-<path class="backup" d="M170 506V654"/>
-<path class="flow" d="M420 506V654"/>
-<path class="flow" d="M968 567V654"/>
+<path class="flow" data-from="user" data-to="access" d="M182 53H224"/>
+<path class="flow" data-from="access" data-to="factory" d="M335 91V130H255V268"/>
+<path class="flow" data-from="factory" data-to="client" d="M365 306H400"/>
+<path class="flow" data-from="factory" data-to="database" d="M170 344V420"/>
+<path class="flow" data-from="factory" data-to="control-proxy" d="M300 344V380H420V420"/>
+<path class="tls" data-from="client" data-to="server" d="M544 306H646"/>
+<path class="flow" data-from="server" data-to="docker" d="M796 306H832"/>
+<path class="flow" data-from="docker" data-to="sandbox" d="M968 344V400"/>
+<path class="flow" data-from="sandbox" data-to="runner-proxy" d="M968 474V511"/>
+<path class="backup" data-from="database" data-to="r2" d="M170 506V654"/>
+<path class="flow" data-from="control-proxy" data-to="services" d="M420 506V654"/>
+<path class="flow" data-from="runner-proxy" data-to="internet" d="M968 567V654"/>
 <!-- External access -->
 <rect class="node" x="36" y="16" width="146" height="75" rx="9"/>
 <text class="label" x="109" y="46" text-anchor="middle">利用者</text><text class="sub" x="109" y="69" text-anchor="middle">Web UI</text>
@@ -184,30 +178,46 @@ footer p{margin:0 0 var(--space-1)}
 <rect class="node" x="832" y="654" width="272" height="75" rx="8"/>
 <text class="label" x="968" y="684" text-anchor="middle">公開インターネット</text><text class="sub" x="968" y="707" text-anchor="middle">Git / npm / PyPI / ドキュメント</text>
 </svg>
-<div class="mobile" aria-label="スマートフォン向け論理構成">
-<div class="stack">
-<div class="step"><strong>利用者</strong><small>Web UI</small></div>
-<div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>認証された接続</span></div>
-<div class="step"><strong>Cloudflare Access / Tunnel</strong><small>公開経路の制限</small></div>
-<div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>HTTPS アクセス</span></div>
-<div class="mobile-zone"><h3>OCI / Control VM</h3>
-<div class="step"><strong>Mastra Factory</strong><small>標準認証・ジョブ制御 / localhost</small></div>
-<div class="branches">
-<div class="branch"><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>状態管理</span></div><div class="step"><strong>PostgreSQL / pgvector</strong></div><div class="down"><svg class="mobile-link backup-line" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>暗号化DB dump</span></div><div class="step"><strong>Cloudflare R2</strong><small>DBバックアップ保全</small></div></div>
-<div class="branch"><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>認証・推論通信</span></div><div class="step"><strong>認証付き Squid</strong><small>許可された GitHub / OpenAI への接続</small></div></div>
-<div class="branch"><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>管理API接続</span></div><div class="step"><strong>stunnel client</strong><small>Factory 専用 Unix socket</small></div></div>
-</div>
-</div>
-<div class="down tls-step"><svg class="mobile-link mutual-tls" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>プライベートネットワーク / 相互TLS</span></div>
-<div class="mobile-zone"><h3>OCI / Runner VM</h3><div class="stack">
-<div class="step"><strong>stunnel server</strong><small>相互認証・専用管理経路</small></div><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>Docker API</span></div>
-<div class="step"><strong>Rootless Docker / BuildKit</strong><small>非特権 / seccomp / 資源制限</small></div><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>標準 Sandbox</span></div>
-<div class="step"><strong>Factory Sandbox</strong><small>隔離された開発・テスト環境</small></div><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>外部通信</span></div>
-<div class="step"><strong>Squid + nftables</strong><small>公開Webのみ・内部宛先や直接通信の制限</small></div>
-</div></div>
-<div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>HTTP / HTTPS</span></div>
-<div class="step"><strong>公開インターネット</strong><small>Git / npm / PyPI / ドキュメント</small></div>
-</div></div>
+<svg class="mobile-diagram" viewBox="0 0 340 984" role="img" aria-label="Software Factoryの論理システム構成（スマートフォン）" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="mobile-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow-color)"/></marker><marker id="mobile-arrow-tls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--tls-color)"/></marker><marker id="mobile-arrow-backup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--backup-color)"/></marker></defs>
+<rect class="cloud" x="6" y="208" width="328" height="688" rx="9"/>
+<text class="zone" x="16" y="224">Oracle Cloud Infrastructure</text><text class="zone-sub" x="324" y="224" text-anchor="end">VCN / NSG</text>
+<rect class="boundary" x="22" y="234" width="296" height="294" rx="7"/>
+<text class="zone" x="32" y="250">Control VM</text><text class="zone-sub" x="308" y="250" text-anchor="end">Public subnet</text>
+<rect class="boundary" x="22" y="566" width="296" height="314" rx="7"/>
+<text class="zone" x="32" y="582">Runner VM</text><text class="zone-sub" x="308" y="582" text-anchor="end">Private subnet</text>
+<path class="flow" data-from="user" data-to="access" d="M170 54V72"/>
+<path class="flow" data-from="access" data-to="factory" d="M170 126V258"/>
+<path class="flow" data-from="factory" data-to="client" d="M170 314V456"/>
+<path class="flow" data-from="factory" data-to="database" d="M100 314V334H90V354"/>
+<path class="flow" data-from="factory" data-to="control-proxy" d="M240 314V334H250V354"/>
+<path class="tls" data-from="client" data-to="server" d="M170 508V590"/>
+<path class="flow" data-from="server" data-to="docker" d="M170 642V662"/>
+<path class="flow" data-from="docker" data-to="sandbox" d="M170 714V734"/>
+<path class="flow" data-from="sandbox" data-to="runner-proxy" d="M170 786V806"/>
+<path class="backup" data-from="database" data-to="r2" d="M30 388H12V196H76V184"/>
+<path class="flow" data-from="control-proxy" data-to="services" d="M310 388H328V196H264V184"/>
+<path class="flow" data-from="runner-proxy" data-to="internet" d="M170 858V922"/>
+<text class="tiny" x="22" y="206" text-anchor="start">暗号化 dump</text>
+<text class="tiny" x="318" y="206" text-anchor="end">許可サービス</text>
+<text class="tls-label" x="181" y="550">mTLS</text>
+<text class="tiny" x="181" y="912">HTTP / HTTPS</text>
+<g data-node="user"><rect class="node" x="101" y="8" width="138" height="46" rx="6"/><text class="label" x="170" y="28" text-anchor="middle">利用者</text><text class="sub" x="170" y="44" text-anchor="middle">Web UI</text></g>
+<g data-node="access"><rect class="edge" x="65" y="72" width="210" height="54" rx="6"/><text class="label" x="170" y="96" text-anchor="middle">Cloudflare</text><text class="sub" x="170" y="112" text-anchor="middle">Access / Tunnel</text></g>
+<g data-node="r2"><rect class="edge" x="20" y="136" width="112" height="48" rx="6"/><text class="label" x="76" y="157" text-anchor="middle">Cloudflare R2</text><text class="sub" x="76" y="173" text-anchor="middle">DBバックアップ保全</text></g>
+<g data-node="services"><rect class="node" x="200" y="136" width="120" height="48" rx="6"/><text class="label" x="260" y="157" text-anchor="middle">GitHub / OpenAI</text><text class="sub" x="260" y="173" text-anchor="middle">App / Subscription</text></g>
+<g data-node="factory"><rect class="primary" x="54" y="258" width="232" height="56" rx="6"/><text class="label" x="170" y="283" text-anchor="middle">Mastra Factory</text><text class="sub" x="170" y="299" text-anchor="middle">ジョブ制御・標準認証 / localhost</text></g>
+<g data-node="database"><rect class="node" x="30" y="354" width="120" height="68" rx="6"/><text class="label" x="90" y="385" text-anchor="middle">PostgreSQL</text><text class="sub" x="90" y="401" text-anchor="middle">状態管理 / pgvector</text></g>
+<g data-node="control-proxy"><rect class="secure" x="190" y="354" width="120" height="68" rx="6"/><text class="label" x="250" y="385" text-anchor="middle">Squid</text><text class="sub" x="250" y="401" text-anchor="middle">認証付き CONNECT</text></g>
+<g data-node="client"><rect class="secure" x="91" y="456" width="158" height="52" rx="6"/><text class="label" x="170" y="479" text-anchor="middle">stunnel client</text><text class="sub" x="170" y="495" text-anchor="middle">専用 Unix socket</text></g>
+<g data-node="server"><rect class="secure" x="91" y="590" width="158" height="52" rx="6"/><text class="label" x="170" y="613" text-anchor="middle">stunnel server</text><text class="sub" x="170" y="629" text-anchor="middle">相互認証 / server</text></g>
+<g data-node="docker"><rect class="primary" x="54" y="662" width="232" height="52" rx="6"/><text class="label" x="170" y="685" text-anchor="middle">Rootless Docker</text><text class="sub" x="170" y="701" text-anchor="middle">BuildKit / 標準 Docker API</text></g>
+<g data-node="sandbox"><rect class="node" x="54" y="734" width="232" height="52" rx="6"/><text class="label" x="170" y="757" text-anchor="middle">Factory Sandbox</text><text class="sub" x="170" y="773" text-anchor="middle">非特権・分離された作業環境</text></g>
+<g data-node="runner-proxy"><rect class="secure" x="54" y="806" width="232" height="52" rx="6"/><text class="label" x="170" y="829" text-anchor="middle">Squid + nftables</text><text class="sub" x="170" y="845" text-anchor="middle">公開Webのみ / 宛先制限</text></g>
+<g data-node="internet"><rect class="node" x="54" y="922" width="232" height="52" rx="6"/><text class="label" x="170" y="945" text-anchor="middle">公開インターネット</text><text class="sub" x="170" y="961" text-anchor="middle">Git / npm / PyPI / ドキュメント</text></g>
+<text class="tiny" x="170" y="521" text-anchor="middle">専用サービスアカウント / DB外部公開なし</text>
+<text class="tiny" x="170" y="871" text-anchor="middle">seccomp・資源制限・内部宛先 / 直接通信拒否</text>
+</svg>
 <div class="legend" aria-label="凡例">
 <span class="legend-logical"><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="logical" d="M1 8H43" fill="none"/></svg>論理通信</span>
 <span class="legend-mutual-tls"><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="mutual-tls" d="M1 8H43" fill="none"/></svg>相互TLS</span>
