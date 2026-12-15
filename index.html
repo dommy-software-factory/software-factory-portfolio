@@ -278,8 +278,8 @@ footer p{margin:0 0 var(--space-1)}
 </article>
 <article class="card">
 <div class="number">03 — IaC &amp; MAINTAINABILITY</div>
-<h3>構成管理の保守性改善</h3>
-<p>TerraformとAnsibleで管理する構成を見直し、標準機能を優先して旧検証用ファイルや重複した処理を整理。2026年12月14日の整理では管理対象ファイルを446件から238件に削減し、CIの静的検証・回帰テストの成功を確認した。</p>
+<h3>IaCによる再現性と安全な変更管理</h3>
+<p>TerraformのStateとリソースアドレスの関係を学び、既存のクラウド資源を意図せず再作成しないための構成管理を検討。Ansibleでは冪等性や設定の依存関係を意識して設計し、変更前の差分確認やCIによる検証を通じて、手作業に依存しない再現性のあるインフラ構築を目指している。</p>
 </article>
 <article class="card">
 <div class="number">04 — RESOURCE &amp; OPERATIONS</div>
