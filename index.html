@@ -99,9 +99,9 @@ footer p{margin:0 0 var(--space-1)}
 <header>
 <p class="eyebrow">System architecture</p>
 <h1>Software Factory</h1>
-<p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。標準OSSとInfrastructure as Codeを組み合わせ、制御系と開発実行環境を分離する。</p>
+<p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。<br>標準OSSとIaCを組み合わせ、制御系と開発実行環境を分離する。</p>
 <div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Terraform + Ansible</span></div>
-<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">Infrastructure as Code</a></nav>
+<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">IaC</a></nav>
 </header>
 <section class="panel" aria-labelledby="architecture">
 <div class="section-head"><h2 id="architecture">01 / システム構成図</h2><span class="small">次期最小 IaC 設計・論理構成</span></div>
@@ -209,7 +209,7 @@ footer p{margin:0 0 var(--space-1)}
 </div>
 </section>
 <section class="section panel" aria-labelledby="iac">
-<h2 id="iac">03 / Infrastructure as Code</h2>
+<h2 id="iac">03 / IaC</h2>
 <table class="iactable"><tbody>
 <tr><th scope="row">Terraform</th><td>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</td></tr>
 <tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
