@@ -59,11 +59,18 @@ figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
 .mobile{display:none}.stack{display:grid;gap:var(--space-1)}
 .step{padding:var(--space-2);background:#fff;border:1px solid #949494;border-radius:4px}
 .step strong{display:block;font-weight:700}.step small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
-.down{text-align:center;color:var(--blue);font-size:14px;font-weight:700;padding:4px}
+.down{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;color:#4d4d4d;font-size:14px;font-weight:500;padding:2px 0}
+.mobile-link{width:16px;height:44px;flex:none;overflow:visible}
+.mobile-link.logical{stroke:#4d4d4d;stroke-width:2}
+.mobile-link.mutual-tls{stroke:var(--teal);stroke-width:3}
+.mobile-link.mutual-tls .link-shaft{stroke-dasharray:9 3 2 3}
+.mobile-link.backup-line{stroke:#767676;stroke-width:2}
+.mobile-link.backup-line .link-shaft{stroke-dasharray:6 5}
+.mobile-link .link-tip{stroke-linecap:round;stroke-linejoin:round}
 .mobile-zone{border:1px dashed #767676;background:#f7f8fc;border-radius:8px;padding:var(--space-2)}
 .mobile-zone h3{margin-bottom:var(--space-2)}
 .branches{display:grid;gap:var(--space-1);margin-top:var(--space-2)}
-.branch{border-left:4px solid #3460fb;padding:8px 12px;background:#fff;font-size:14px}
+.branch{display:grid;gap:8px;padding:0;background:transparent;font-size:14px}
 .branch strong{display:block}.tls-step{color:var(--teal)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .card{border:1px solid var(--line);background:var(--paper);padding:var(--space-3);border-radius:8px}
@@ -175,21 +182,25 @@ footer p{margin:0 0 var(--space-1)}
 <div class="mobile" aria-label="スマートフォン向け論理構成">
 <div class="stack">
 <div class="step"><strong>利用者</strong><small>Web UI</small></div>
-<div class="down">↓ 認証された接続</div>
+<div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>認証された接続</span></div>
 <div class="step"><strong>Cloudflare Access / Tunnel</strong><small>公開経路の制限</small></div>
-<div class="down">↓ HTTPS アクセス</div>
+<div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>HTTPS アクセス</span></div>
 <div class="mobile-zone"><h3>OCI / Control VM</h3>
 <div class="step"><strong>Mastra Factory</strong><small>標準認証・ジョブ制御 / localhost</small></div>
-<div class="branches"><div class="branch"><strong>→ PostgreSQL / pgvector</strong>状態管理 → 暗号化DB dump → Cloudflare R2</div><div class="branch"><strong>→ 認証付き Squid</strong>許可された GitHub / OpenAI への接続</div><div class="branch"><strong>→ stunnel client</strong>Factory 専用 Unix socket</div></div>
+<div class="branches">
+<div class="branch"><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>状態管理</span></div><div class="step"><strong>PostgreSQL / pgvector</strong></div><div class="down"><svg class="mobile-link backup-line" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>暗号化DB dump</span></div><div class="step"><strong>Cloudflare R2</strong><small>DBバックアップ保全</small></div></div>
+<div class="branch"><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>認証・推論通信</span></div><div class="step"><strong>認証付き Squid</strong><small>許可された GitHub / OpenAI への接続</small></div></div>
+<div class="branch"><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>管理API接続</span></div><div class="step"><strong>stunnel client</strong><small>Factory 専用 Unix socket</small></div></div>
 </div>
-<div class="down tls-step">↓ プライベートネットワーク / 相互TLS</div>
+</div>
+<div class="down tls-step"><svg class="mobile-link mutual-tls" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>プライベートネットワーク / 相互TLS</span></div>
 <div class="mobile-zone"><h3>OCI / Runner VM</h3><div class="stack">
-<div class="step"><strong>stunnel server</strong><small>相互認証・専用管理経路</small></div><div class="down">↓ Docker API</div>
-<div class="step"><strong>Rootless Docker / BuildKit</strong><small>非特権 / seccomp / 資源制限</small></div><div class="down">↓ 標準 Sandbox</div>
-<div class="step"><strong>Factory Sandbox</strong><small>隔離された開発・テスト環境</small></div><div class="down">↓ 外部通信</div>
+<div class="step"><strong>stunnel server</strong><small>相互認証・専用管理経路</small></div><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>Docker API</span></div>
+<div class="step"><strong>Rootless Docker / BuildKit</strong><small>非特権 / seccomp / 資源制限</small></div><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>標準 Sandbox</span></div>
+<div class="step"><strong>Factory Sandbox</strong><small>隔離された開発・テスト環境</small></div><div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>外部通信</span></div>
 <div class="step"><strong>Squid + nftables</strong><small>公開Webのみ・内部宛先や直接通信の制限</small></div>
 </div></div>
-<div class="down">↓ HTTP / HTTPS</div>
+<div class="down"><svg class="mobile-link logical" viewBox="0 0 16 44" aria-hidden="true"><path class="link-shaft" d="M8 1V36" fill="none"/><path class="link-tip" d="M3 33L8 41L13 33" fill="none"/></svg><span>HTTP / HTTPS</span></div>
 <div class="step"><strong>公開インターネット</strong><small>Git / npm / PyPI / ドキュメント</small></div>
 </div></div>
 <div class="legend" aria-label="凡例">
