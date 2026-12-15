@@ -77,6 +77,11 @@ figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .card{border:1px solid var(--line);background:var(--paper);padding:var(--space-3);border-radius:8px}
 .card p{color:var(--muted);font-size:16px;margin:0}
+.purpose p:last-child,.evidence p:last-child{margin-bottom:0}
+.architecture-note{font-size:14px;color:var(--muted);margin-bottom:var(--space-2)}
+.learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+.evidence{margin-top:var(--space-2)}
+.evidence p{color:var(--muted)}
 .number{font-size:14px;letter-spacing:.04em;color:var(--blue);font-weight:700;margin-bottom:var(--space-1)}
 .iactable{width:100%;border-collapse:collapse;font-size:16px}
 .iactable th,.iactable td{text-align:left;padding:var(--space-2);border-bottom:1px solid var(--line);vertical-align:top}
@@ -92,7 +97,7 @@ footer p{margin:0 0 var(--space-1)}
   main{padding:var(--space-4) var(--space-2) var(--space-6)}
   h1{font-size:32px}h2{font-size:22px}
   .desktop{display:none}.mobile-diagram{display:block}
-  .grid{grid-template-columns:1fr;gap:var(--space-2)}
+  .grid,.learning-grid{grid-template-columns:1fr;gap:var(--space-2)}
   .panel,.card{padding:var(--space-2)}
   .section{margin-top:var(--space-4)}
   .legend{margin-top:var(--space-2)}
@@ -106,14 +111,20 @@ footer p{margin:0 0 var(--space-1)}
 <body>
 <main>
 <header>
-<p class="eyebrow">System architecture</p>
+<p class="eyebrow">Personal project / Infrastructure &amp; DevOps</p>
 <h1>Software Factory</h1>
 <p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。<br>標準OSSとIaC (Infrastructure as Code) を組み合わせ、制御系と開発実行環境を分離する。</p>
-<div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Docker / Rootless Docker</span><span class="chip">Terraform + Ansible</span></div>
-<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">IaC</a></nav>
+<div class="chips" aria-label="目標構成の主要技術"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Docker / Rootless Docker</span><span class="chip">Terraform + Ansible</span></div>
+<nav class="toc" aria-label="ページ内ナビゲーション"><a href="#purpose">学習目的</a><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">技術構成と管理方針</a><a href="#learning">技術的課題と学び</a></nav>
 </header>
-<section class="panel" aria-labelledby="architecture">
-<div class="section-head"><h2 id="architecture">01 / システム構成図</h2><span class="small">次期最小 IaC 設計・論理構成</span></div>
+<section class="panel purpose" aria-labelledby="purpose">
+<h2 id="purpose">01 / 構築背景・学習目的</h2>
+<p>バックエンドエンジニアとしての経験を基盤に、クラウドインフラやDevOps領域への理解を深めるため、個人開発としてSoftware Factoryの設計・構築に取り組んでいる。</p>
+<p>個別の技術習得にとどまらず、ネットワーク、コンテナ、認証、IaC、CI/CDを組み合わせた実践を通じて、インフラの設計・構築・運用に関する知識を体系化する。AIによる開発作業を安全に実行できる基盤を題材に、技術選定から検証、改善までを継続して学習している。</p>
+</section>
+<section class="section panel" aria-labelledby="architecture">
+<div class="section-head"><h2 id="architecture">02 / システム構成図</h2><span class="small">目標構成</span></div>
+<p class="architecture-note">構成図は今後の設計を含む目標構成を示す。現在はUbuntu上で稼働しており、Oracle Linuxへの移行、Control側のコンテナ化、本番自動デプロイは今後の取り組みとする。</p>
 <figure class="figure">
 <svg class="desktop" viewBox="0 0 1160 750" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="diagram-title">Software Factoryの論理システム構成</title>
@@ -234,7 +245,7 @@ footer p{margin:0 0 var(--space-1)}
 </figure>
 </section>
 <section class="section" aria-labelledby="principles">
-<h2 id="principles">02 / 設計の考え方</h2>
+<h2 id="principles">03 / 設計の考え方</h2>
 <div class="grid">
 <article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Control VMではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させ、開発コードは別のRunner VMのRootless Dockerで実行する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
 <article class="card"><div class="number">02 — LEAST PRIVILEGE</div><h3>必要最小限の権限・通信</h3><p>Rootless Dockerと標準Sandboxを採用。プロキシによる公開Web通信と内部宛先制限を組み合わせ、認証情報や管理ソケットの共有を避ける。</p></article>
@@ -242,14 +253,44 @@ footer p{margin:0 0 var(--space-1)}
 </div>
 </section>
 <section class="section panel" aria-labelledby="iac">
-<h2 id="iac">03 / IaC</h2>
+<h2 id="iac">04 / 技術構成と管理方針</h2>
 <table class="iactable"><tbody>
 <tr><th scope="row">Terraform</th><td>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</td></tr>
 <tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約し、Docker Engine、コンテナ設定、Rootless Dockerなどの実行環境も管理する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
 <tr><th scope="row">Mastra Factory</th><td>ControlのDockerコンテナ上で稼働し、標準DockerFactorySandboxを通じてRunnerの開発ジョブを制御する。独自の開発実行エンジンを設けない。</td></tr>
 <tr><th scope="row">Docker / BuildKit</th><td>ControlではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させる。RunnerではRootless Dockerで開発・テスト用コンテナを実行し、BuildKitでイメージを構築する。コンテナ構成と依存関係はIaCで管理する。</td></tr>
-<tr><th scope="row">GitHub Actions</th><td>コード・IaCの静的検証と回帰テスト、および本番環境への自動デプロイを行う。</td></tr>
+<tr><th scope="row">GitHub Actions</th><td>コード・IaCの静的検証と回帰テストを行う。目標構成では本番環境への自動デプロイまで自動化する。</td></tr>
 </tbody></table>
+</section>
+
+<section class="section" aria-labelledby="learning">
+<h2 id="learning">05 / 技術的課題と学び</h2>
+<div class="learning-grid">
+<article class="card">
+<div class="number">01 — NETWORK &amp; TLS</div>
+<h3>安全なリモートDocker API接続</h3>
+<p>Docker SDKとTLS接続の互換性に関する課題を調査し、stunnelと専用Unix socketを組み合わせる方式を採用。管理APIを直接公開せず、ControlとRunner間を相互認証で接続する構成を検証した。</p>
+</article>
+<article class="card">
+<div class="number">02 — SANDBOX &amp; SECURITY</div>
+<h3>開発実行環境の隔離</h3>
+<p>Rootless Docker、権限制限、Squidによる外部通信制御を組み合わせ、AIが実行する開発コードの権限と通信範囲を制限。内部宛先や直接通信の拒否などを検証し、コンテナとネットワークの境界について理解を深めた。</p>
+</article>
+<article class="card">
+<div class="number">03 — IaC &amp; MAINTAINABILITY</div>
+<h3>構成管理の保守性改善</h3>
+<p>TerraformとAnsibleで管理する構成を見直し、標準機能を優先して旧検証用ファイルや重複した処理を整理。2026年12月14日の整理では管理対象ファイルを446件から238件に削減し、CIの静的検証・回帰テストの成功を確認した。</p>
+</article>
+<article class="card">
+<div class="number">04 — RESOURCE &amp; OPERATIONS</div>
+<h3>リソース制約と運用設計</h3>
+<p>OCIの無料枠を活用し、各1 OCPU・4 GB RAMのVM 2台で制御系と実行系を構築。PostgreSQLの暗号化バックアップと隔離環境への復元を検証し、限られたリソースでの運用とデータ保全を学んだ。</p>
+</article>
+</div>
+<div class="panel evidence">
+<h3>実践を通じて確認できたこと</h3>
+<p>標準Providerを利用した実リポジトリの取得、ARM64環境でのコマンド実行、Git・READMEの読み取りを実機で確認した。今後はコード変更からPull Request作成までの一連の開発処理、完全な再構築、デプロイの自動化について検証を進める。</p>
+</div>
 </section>
 
 <footer><p>Software Factory</p><p>構成図は設計の説明用であり、稼働環境の設定値や秘密情報を示すものではありません。</p><p>デザイン参考：<a href="https://design.digital.go.jp/dads/">デジタル庁デザインシステムβ版</a>（基本デザインを参考に独自のスタイルを適用）</p></footer>
