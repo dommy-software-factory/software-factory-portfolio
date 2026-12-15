@@ -106,7 +106,7 @@ footer p{margin:0 0 var(--space-1)}
 <p class="eyebrow">System architecture</p>
 <h1>Software Factory</h1>
 <p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。<br>標準OSSとIaC (Infrastructure as Code) を組み合わせ、制御系と開発実行環境を分離する。</p>
-<div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Rootless Docker</span><span class="chip">Terraform + Ansible</span></div>
+<div class="chips" aria-label="技術構成"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Docker / Rootless Docker</span><span class="chip">Terraform + Ansible</span></div>
 <nav class="toc" aria-label="ページ内ナビゲーション"><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">IaC</a></nav>
 </header>
 <section class="panel" aria-labelledby="architecture">
@@ -114,7 +114,7 @@ footer p{margin:0 0 var(--space-1)}
 <figure class="figure">
 <svg class="desktop" viewBox="0 0 1160 750" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="diagram-title">Software Factoryの論理システム構成</title>
-<desc id="diagram-desc">利用者はCloudflare AccessとTunnelを経由してControlのFactoryへアクセスする。FactoryはPostgreSQL、認証付き外部通信プロキシ、stunnelクライアントと接続する。相互TLSでRunnerのstunnelサーバーとRootless Dockerに接続し、標準Sandboxの外部通信はSquidと宛先制限を経由する。DBは暗号化してR2へ保全する。</desc>
+<desc id="diagram-desc">利用者はCloudflare AccessとTunnelを経由してControlのDockerコンテナ上のFactoryへアクセスする。Factoryは別のDockerコンテナで稼働するPostgreSQL、認証付き外部通信プロキシ、stunnelクライアントと接続する。相互TLSでRunnerのstunnelサーバーとRootless Dockerに接続し、標準Sandboxの外部通信はSquidと宛先制限を経由する。DBは暗号化してR2へ保全する。</desc>
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--flow-color)"/></marker>
 <marker id="arrow-tls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--tls-color)"/></marker>
@@ -148,11 +148,11 @@ footer p{margin:0 0 var(--space-1)}
 <text class="tiny" x="470" y="46">認証された利用者のみ</text><text class="tiny" x="470" y="66">公開経路を制限</text>
 <!-- Control -->
 <rect class="primary" x="64" y="268" width="301" height="76" rx="8"/>
-<text class="label" x="214.5" y="299" text-anchor="middle">Mastra Factory</text><text class="sub" x="214.5" y="322" text-anchor="middle">ジョブ制御・標準認証 / localhost</text>
+<text class="label" x="214.5" y="299" text-anchor="middle">Mastra Factory</text><text class="sub" x="214.5" y="322" text-anchor="middle">Dockerコンテナ / ジョブ制御・標準認証</text>
 <rect class="secure" x="400" y="268" width="144" height="76" rx="8"/>
 <text class="label" x="472" y="299" text-anchor="middle">stunnel</text><text class="sub" x="472" y="322" text-anchor="middle">専用 Unix socket</text>
 <rect class="node" x="64" y="420" width="212" height="86" rx="8"/>
-<text class="label" x="170" y="453" text-anchor="middle">PostgreSQL</text><text class="sub" x="170" y="477" text-anchor="middle">状態管理 / pgvector</text>
+<text class="label" x="170" y="453" text-anchor="middle">PostgreSQL</text><text class="sub" x="170" y="474" text-anchor="middle">Dockerコンテナ / pgvector</text><text class="tiny" x="170" y="492" text-anchor="middle">状態管理</text>
 <rect class="secure" x="306" y="420" width="228" height="86" rx="8"/>
 <text class="label" x="420" y="453" text-anchor="middle">Squid</text><text class="sub" x="420" y="477" text-anchor="middle">認証付き CONNECT proxy</text>
 <text class="tiny" x="64" y="555">専用サービスアカウント / DBの外部公開なし</text>
@@ -206,8 +206,8 @@ footer p{margin:0 0 var(--space-1)}
 <g data-node="access"><rect class="edge" x="65" y="72" width="210" height="54" rx="6"/><text class="label" x="170" y="96" text-anchor="middle">Cloudflare</text><text class="sub" x="170" y="112" text-anchor="middle">Access / Tunnel</text></g>
 <g data-node="r2"><rect class="edge" x="20" y="136" width="112" height="48" rx="6"/><text class="label" x="76" y="157" text-anchor="middle">Cloudflare R2</text><text class="sub" x="76" y="173" text-anchor="middle">DBバックアップ保全</text></g>
 <g data-node="services"><rect class="node" x="200" y="136" width="120" height="48" rx="6"/><text class="label" x="260" y="157" text-anchor="middle">GitHub / OpenAI</text><text class="sub" x="260" y="173" text-anchor="middle">App / Subscription</text></g>
-<g data-node="factory"><rect class="primary" x="54" y="258" width="232" height="56" rx="6"/><text class="label" x="170" y="283" text-anchor="middle">Mastra Factory</text><text class="sub" x="170" y="299" text-anchor="middle">ジョブ制御・標準認証 / localhost</text></g>
-<g data-node="database"><rect class="node" x="30" y="354" width="120" height="68" rx="6"/><text class="label" x="90" y="385" text-anchor="middle">PostgreSQL</text><text class="sub" x="90" y="401" text-anchor="middle">状態管理 / pgvector</text></g>
+<g data-node="factory"><rect class="primary" x="54" y="258" width="232" height="56" rx="6"/><text class="label" x="170" y="283" text-anchor="middle">Mastra Factory</text><text class="sub" x="170" y="299" text-anchor="middle">Dockerコンテナ / ジョブ制御・標準認証</text></g>
+<g data-node="database"><rect class="node" x="30" y="354" width="120" height="68" rx="6"/><text class="label" x="90" y="385" text-anchor="middle">PostgreSQL</text><text class="sub" x="90" y="401" text-anchor="middle">Dockerコンテナ / pgvector</text><text class="sub" x="90" y="414" text-anchor="middle">状態管理</text></g>
 <g data-node="control-proxy"><rect class="secure" x="190" y="354" width="120" height="68" rx="6"/><text class="label" x="250" y="385" text-anchor="middle">Squid</text><text class="sub" x="250" y="401" text-anchor="middle">認証付き CONNECT</text></g>
 <g data-node="client"><rect class="secure" x="91" y="456" width="158" height="52" rx="6"/><text class="label" x="170" y="479" text-anchor="middle">stunnel client</text><text class="sub" x="170" y="495" text-anchor="middle">専用 Unix socket</text></g>
 <g data-node="server"><rect class="secure" x="91" y="590" width="158" height="52" rx="6"/><text class="label" x="170" y="613" text-anchor="middle">stunnel server</text><text class="sub" x="170" y="629" text-anchor="middle">相互認証 / server</text></g>
@@ -229,7 +229,7 @@ footer p{margin:0 0 var(--space-1)}
 <section class="section" aria-labelledby="principles">
 <h2 id="principles">02 / 設計の考え方</h2>
 <div class="grid">
-<article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Factoryの状態・認証と、開発コードの実行をRootless Dockerで隔離し、別のVMに配置する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
+<article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Control VMではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させ、開発コードは別のRunner VMのRootless Dockerで実行する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
 <article class="card"><div class="number">02 — LEAST PRIVILEGE</div><h3>必要最小限の権限・通信</h3><p>Rootless Dockerと標準Sandboxを採用。プロキシによる公開Web通信と内部宛先制限を組み合わせ、認証情報や管理ソケットの共有を避ける。</p></article>
 <article class="card"><div class="number">03 — REPRODUCIBILITY</div><h3>宣言的な再構築を目指す</h3><p>クラウド資源はTerraform、ホストとアプリの設定はAnsibleに集約。標準OSSを優先し、独自処理と運用上の入口を減らす。</p></article>
 </div>
@@ -238,9 +238,9 @@ footer p{margin:0 0 var(--space-1)}
 <h2 id="iac">03 / IaC</h2>
 <table class="iactable"><tbody>
 <tr><th scope="row">Terraform</th><td>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</td></tr>
-<tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約し、Rootless Dockerなどの実行環境も管理する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
-<tr><th scope="row">Mastra Factory</th><td>標準DockerFactorySandboxを通じてDocker上の開発ジョブを制御する。独自の開発実行エンジンを設けない。</td></tr>
-<tr><th scope="row">Docker / BuildKit</th><td>Runner上のRootless Dockerで開発・テスト用コンテナを実行し、BuildKitでイメージを構築する。構成と依存関係はIaCで管理する。</td></tr>
+<tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約し、Docker Engine、コンテナ設定、Rootless Dockerなどの実行環境も管理する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
+<tr><th scope="row">Mastra Factory</th><td>ControlのDockerコンテナ上で稼働し、標準DockerFactorySandboxを通じてRunnerの開発ジョブを制御する。独自の開発実行エンジンを設けない。</td></tr>
+<tr><th scope="row">Docker / BuildKit</th><td>ControlではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させる。RunnerではRootless Dockerで開発・テスト用コンテナを実行し、BuildKitでイメージを構築する。コンテナ構成と依存関係はIaCで管理する。</td></tr>
 <tr><th scope="row">GitHub Actions</th><td>コード・IaCの静的検証と回帰テスト、および本番環境への自動デプロイを行う。</td></tr>
 </tbody></table>
 </section>
