@@ -62,6 +62,9 @@ p{margin:0 0 var(--space-2)}
 .legend-swatch .zone-boundary{fill:#f7f8fc;stroke:var(--boundary-color);stroke-dasharray:4 3}
 figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
 .mobile-diagram{display:none;width:100%;max-width:440px;height:auto;margin:8px auto 0}
+:is(.desktop,.mobile-diagram) .docker-boundary{fill:#f0eafa}
+:is(.desktop,.mobile-diagram) .runtime-title{font-size:14px;font-weight:700;fill:var(--boundary-color)}
+.mobile-diagram .runtime-title{font-size:11px}
 .mobile-diagram .label{font-size:13px}
 .mobile-diagram .sub{font-size:9px}
 .mobile-diagram .zone{font-size:12px}
@@ -127,6 +130,8 @@ footer p{margin:0 0 var(--space-1)}
 <rect class="boundary" x="626" y="194" width="498" height="392" rx="10"/>
 <text class="zone" x="54" y="224">Control VM</text><text class="zone-sub" x="54" y="245">制御系 / Public subnet</text>
 <text class="zone" x="644" y="224">Runner VM</text><text class="zone-sub" x="644" y="245">実行系 / Private subnet</text>
+<rect class="boundary docker-boundary" x="816" y="252" width="300" height="236" rx="9"/>
+<text class="runtime-title" x="828" y="270">Rootless Docker</text>
 <!-- Directed paths, beneath the nodes -->
 <path class="flow" data-from="user" data-to="access" d="M182 53H224"/>
 <path class="flow" data-from="access" data-to="factory" d="M335 91V130H255V268"/>
@@ -162,10 +167,10 @@ footer p{margin:0 0 var(--space-1)}
 <!-- Runner -->
 <rect class="secure" x="646" y="268" width="150" height="76" rx="8"/>
 <text class="label" x="721" y="299" text-anchor="middle">stunnel</text><text class="sub" x="721" y="322" text-anchor="middle">相互認証 / server</text>
-<rect class="primary" x="832" y="268" width="272" height="76" rx="8"/>
-<text class="label" x="968" y="298" text-anchor="middle">Rootless Docker</text><text class="sub" x="968" y="322" text-anchor="middle">BuildKit / 標準 Docker API</text>
+<rect class="primary" x="832" y="278" width="272" height="66" rx="8"/>
+<text class="label" x="968" y="304" text-anchor="middle">Docker Engine</text><text class="sub" x="968" y="327" text-anchor="middle">BuildKit / 標準 Docker API</text>
 <rect class="node" x="832" y="400" width="272" height="74" rx="8"/>
-<text class="label" x="968" y="430" text-anchor="middle">Factory Sandbox</text><text class="sub" x="968" y="453" text-anchor="middle">非特権・分離された作業環境</text>
+<text class="label" x="968" y="430" text-anchor="middle">Factory Sandbox</text><text class="sub" x="968" y="453" text-anchor="middle">非特権 Docker コンテナ</text>
 <rect class="secure" x="832" y="511" width="272" height="56" rx="8"/>
 <text class="label" x="968" y="535" text-anchor="middle">Squid + nftables</text><text class="sub" x="968" y="554" text-anchor="middle">公開Webのみ / 宛先制限</text>
 <text class="tiny" x="646" y="419">実行環境の境界</text><text class="sub" x="646" y="443">・Rootless / seccomp</text><text class="sub" x="646" y="466">・資源制限</text><text class="sub" x="646" y="489">・内部宛先の拒否</text><text class="sub" x="646" y="512">・直接通信の制限</text>
@@ -186,13 +191,15 @@ footer p{margin:0 0 var(--space-1)}
 <text class="zone" x="32" y="250">Control VM</text><text class="zone-sub" x="308" y="250" text-anchor="end">Public subnet</text>
 <rect class="boundary" x="22" y="566" width="296" height="314" rx="7"/>
 <text class="zone" x="32" y="582">Runner VM</text><text class="zone-sub" x="308" y="582" text-anchor="end">Private subnet</text>
+<rect class="boundary docker-boundary" x="40" y="650" width="260" height="148" rx="7"/>
+<text class="runtime-title" x="49" y="666">Rootless Docker</text>
 <path class="flow" data-from="user" data-to="access" d="M170 54V72"/>
 <path class="flow" data-from="access" data-to="factory" d="M170 126V258"/>
 <path class="flow" data-from="factory" data-to="client" d="M170 314V456"/>
 <path class="flow" data-from="factory" data-to="database" d="M100 314V334H90V354"/>
 <path class="flow" data-from="factory" data-to="control-proxy" d="M240 314V334H250V354"/>
 <path class="tls" data-from="client" data-to="server" d="M170 508V590"/>
-<path class="flow" data-from="server" data-to="docker" d="M170 642V662"/>
+<path class="flow" data-from="server" data-to="docker" d="M170 642V674"/>
 <path class="flow" data-from="docker" data-to="sandbox" d="M170 714V734"/>
 <path class="flow" data-from="sandbox" data-to="runner-proxy" d="M170 786V806"/>
 <path class="backup" data-from="database" data-to="r2" d="M30 388H12V196H76V184"/>
@@ -211,8 +218,8 @@ footer p{margin:0 0 var(--space-1)}
 <g data-node="control-proxy"><rect class="secure" x="190" y="354" width="120" height="68" rx="6"/><text class="label" x="250" y="385" text-anchor="middle">Squid</text><text class="sub" x="250" y="401" text-anchor="middle">認証付き CONNECT</text></g>
 <g data-node="client"><rect class="secure" x="91" y="456" width="158" height="52" rx="6"/><text class="label" x="170" y="479" text-anchor="middle">stunnel client</text><text class="sub" x="170" y="495" text-anchor="middle">専用 Unix socket</text></g>
 <g data-node="server"><rect class="secure" x="91" y="590" width="158" height="52" rx="6"/><text class="label" x="170" y="613" text-anchor="middle">stunnel server</text><text class="sub" x="170" y="629" text-anchor="middle">相互認証 / server</text></g>
-<g data-node="docker"><rect class="primary" x="54" y="662" width="232" height="52" rx="6"/><text class="label" x="170" y="685" text-anchor="middle">Rootless Docker</text><text class="sub" x="170" y="701" text-anchor="middle">BuildKit / 標準 Docker API</text></g>
-<g data-node="sandbox"><rect class="node" x="54" y="734" width="232" height="52" rx="6"/><text class="label" x="170" y="757" text-anchor="middle">Factory Sandbox</text><text class="sub" x="170" y="773" text-anchor="middle">非特権・分離された作業環境</text></g>
+<g data-node="docker"><rect class="primary" x="54" y="674" width="232" height="40" rx="6"/><text class="label" x="170" y="690" text-anchor="middle">Docker Engine</text><text class="sub" x="170" y="705" text-anchor="middle">BuildKit / 標準 Docker API</text></g>
+<g data-node="sandbox"><rect class="node" x="54" y="734" width="232" height="52" rx="6"/><text class="label" x="170" y="757" text-anchor="middle">Factory Sandbox</text><text class="sub" x="170" y="773" text-anchor="middle">非特権 Docker コンテナ</text></g>
 <g data-node="runner-proxy"><rect class="secure" x="54" y="806" width="232" height="52" rx="6"/><text class="label" x="170" y="829" text-anchor="middle">Squid + nftables</text><text class="sub" x="170" y="845" text-anchor="middle">公開Webのみ / 宛先制限</text></g>
 <g data-node="internet"><rect class="node" x="54" y="922" width="232" height="52" rx="6"/><text class="label" x="170" y="945" text-anchor="middle">公開インターネット</text><text class="sub" x="170" y="961" text-anchor="middle">Git / npm / PyPI / ドキュメント</text></g>
 <text class="tiny" x="170" y="521" text-anchor="middle">専用サービスアカウント / DB外部公開なし</text>
