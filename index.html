@@ -110,28 +110,31 @@ footer p{margin:0 0 var(--space-1)}
   .lede br{display:none}
 }
 @media print{body{background:white}main{padding:0;max-width:none}.desktop{display:block}.mobile-diagram{display:none}.panel,.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}.section{margin-top:16px}.toc{display:none}}
+/* BudouX progressive enhancement: retain readable text if the script is unavailable. */
+budoux-ja{overflow-wrap:anywhere}
 </style>
+<script defer src="https://unpkg.com/budoux@0.9.1/bundle/budoux-ja.min.js"></script>
 </head>
 <body>
 <main>
 <header>
 <p class="eyebrow">Personal project / Infrastructure &amp; DevOps</p>
 <h1>Software Factory</h1>
-<p class="lede">AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。標準OSSとIaC (Infrastructure as Code) を組み合わせ、制御系と開発実行環境を分離する。</p>
+<p class="lede"><budoux-ja>AIを活用したソフトウェア開発を支援する、個人向けのセルフホスト開発基盤。標準OSSとIaC (Infrastructure as Code) を組み合わせ、制御系と開発実行環境を分離する。</budoux-ja></p>
 <div class="chips" aria-label="目標構成の主要技術"><span class="chip">OCI / ARM64 × 2</span><span class="chip">Oracle Linux</span><span class="chip">Mastra Factory</span><span class="chip">Docker / Rootless Docker</span><span class="chip">Terraform + Ansible</span></div>
 <nav class="toc" aria-label="ページ内ナビゲーション"><a href="#purpose">学習目的</a><a href="#contribution">実務への応用</a><a href="#architecture">システム構成図</a><a href="#principles">設計方針</a><a href="#iac">技術構成と管理方針</a><a href="#learning">技術的課題と学び</a></nav>
 </header>
 <section class="section purpose" aria-labelledby="purpose">
-<h2 id="purpose">01 / 構築背景・学習目的</h2>
-<p>これまでの経験を基盤に、クラウドインフラやDevOps領域への理解を深めるため、個人開発としてSoftware Factoryの設計・構築に取り組んでいる。個別の技術習得にとどまらず、ネットワーク、コンテナ、認証、IaC、CI/CDを組み合わせた実践を通じて、インフラの設計・構築・運用に関する知識を体系化する。AIによる開発作業を安全に実行できる基盤を題材に、技術選定から検証、改善までを継続して学習している。</p>
+<h2 id="purpose"><budoux-ja>01 / 構築背景・学習目的</budoux-ja></h2>
+<p><budoux-ja>これまでの経験を基盤に、クラウドインフラやDevOps領域への理解を深めるため、個人開発としてSoftware Factoryの設計・構築に取り組んでいる。個別の技術習得にとどまらず、ネットワーク、コンテナ、認証、IaC、CI/CDを組み合わせた実践を通じて、インフラの設計・構築・運用に関する知識を体系化する。AIによる開発作業を安全に実行できる基盤を題材に、技術選定から検証、改善までを継続して学習している。</budoux-ja></p>
 </section>
 <section class="section evidence" aria-labelledby="contribution">
-<h2 id="contribution">02 / 実務への応用と継続的な学習</h2>
-<p>個人開発を通じて培ったLinux、ネットワーク、コンテナ、IaCの知識を活かし、環境構築や設定変更、障害の原因調査、運用の自動化といった業務に貢献したい。未知の技術や課題に対しても、公式ドキュメントや技術仕様を調査し、実環境での検証を通じて理解を深める姿勢を大切にしている。今後も実務を通じて知識と経験を積み重ね、安定性・セキュリティ・保守性を意識したインフラの構築・運用に貢献できるよう、継続的に学習していく。</p>
+<h2 id="contribution"><budoux-ja>02 / 実務への応用と継続的な学習</budoux-ja></h2>
+<p><budoux-ja>個人開発を通じて培ったLinux、ネットワーク、コンテナ、IaCの知識を活かし、環境構築や設定変更、障害の原因調査、運用の自動化といった業務に貢献したい。未知の技術や課題に対しても、公式ドキュメントや技術仕様を調査し、実環境での検証を通じて理解を深める姿勢を大切にしている。今後も実務を通じて知識と経験を積み重ね、安定性・セキュリティ・保守性を意識したインフラの構築・運用に貢献できるよう、継続的に学習していく。</budoux-ja></p>
 </section>
 <section class="section" aria-labelledby="architecture">
-<div class="section-head"><h2 id="architecture">03 / システム構成図</h2><span class="small">目標構成</span></div>
-<p class="architecture-note">構成図は今後の設計を含む目標構成を示す。現在はUbuntu上で稼働しており、Oracle Linuxへの移行、Control側のコンテナ化、本番自動デプロイは今後の取り組みとする。</p>
+<div class="section-head"><h2 id="architecture"><budoux-ja>03 / システム構成図</budoux-ja></h2><span class="small">目標構成</span></div>
+<p class="architecture-note"><budoux-ja>構成図は今後の設計を含む目標構成を示す。現在はUbuntu上で稼働しており、Oracle Linuxへの移行、Control側のコンテナ化、本番自動デプロイは今後の取り組みとする。</budoux-ja></p>
 <figure class="figure panel">
 <svg class="desktop" viewBox="0 0 1160 750" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="diagram-title">Software Factoryの論理システム構成</title>
@@ -252,51 +255,51 @@ footer p{margin:0 0 var(--space-1)}
 </figure>
 </section>
 <section class="section" aria-labelledby="principles">
-<h2 id="principles">04 / 設計の考え方</h2>
+<h2 id="principles"><budoux-ja>04 / 設計の考え方</budoux-ja></h2>
 <div class="grid">
-<article class="card"><div class="number">01 — SEPARATION</div><h3>制御系と実行系を分離</h3><p>Control VMではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させ、開発コードは別のRunner VMのRootless Dockerで実行する。管理APIはプライベートな相互TLS経路に限定する。</p></article>
-<article class="card"><div class="number">02 — LEAST PRIVILEGE</div><h3>必要最小限の権限・通信</h3><p>Rootless Dockerと標準Sandboxを採用。プロキシによる公開Web通信と内部宛先制限を組み合わせ、認証情報や管理ソケットの共有を避ける。</p></article>
-<article class="card"><div class="number">03 — REPRODUCIBILITY</div><h3>宣言的な再構築を目指す</h3><p>クラウド資源はTerraform、ホストとアプリの設定はAnsibleに集約。標準OSSを優先し、独自処理と運用上の入口を減らす。</p></article>
+<article class="card"><div class="number">01 — SEPARATION</div><h3><budoux-ja>制御系と実行系を分離</budoux-ja></h3><p><budoux-ja>Control VMではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させ、開発コードは別のRunner VMのRootless Dockerで実行する。管理APIはプライベートな相互TLS経路に限定する。</budoux-ja></p></article>
+<article class="card"><div class="number">02 — LEAST PRIVILEGE</div><h3><budoux-ja>必要最小限の権限・通信</budoux-ja></h3><p><budoux-ja>Rootless Dockerと標準Sandboxを採用。プロキシによる公開Web通信と内部宛先制限を組み合わせ、認証情報や管理ソケットの共有を避ける。</budoux-ja></p></article>
+<article class="card"><div class="number">03 — REPRODUCIBILITY</div><h3><budoux-ja>宣言的な再構築を目指す</budoux-ja></h3><p><budoux-ja>クラウド資源はTerraform、ホストとアプリの設定はAnsibleに集約。標準OSSを優先し、独自処理と運用上の入口を減らす。</budoux-ja></p></article>
 </div>
 </section>
 <section class="section" aria-labelledby="iac">
-<h2 id="iac">05 / 技術構成と管理方針</h2>
+<h2 id="iac"><budoux-ja>05 / 技術構成と管理方針</budoux-ja></h2>
 <table class="iactable"><tbody>
-<tr><th scope="row">Terraform</th><td>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</td></tr>
-<tr><th scope="row">Ansible</th><td>共通OS設定、Control、Runnerの3 Roleに集約し、Docker Engine、コンテナ設定、Rootless Dockerなどの実行環境も管理する方針。通常構築・監査・DB復旧を独立した入口に整理する。</td></tr>
-<tr><th scope="row">Mastra Factory</th><td>ControlのDockerコンテナ上で稼働し、標準DockerFactorySandboxを通じてRunnerの開発ジョブを制御する。独自の開発実行エンジンを設けない。</td></tr>
-<tr><th scope="row">Docker / BuildKit</th><td>ControlではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させる。RunnerではRootless Dockerで開発・テスト用コンテナを実行し、BuildKitでイメージを構築する。コンテナ構成と依存関係はIaCで管理する。</td></tr>
-<tr><th scope="row">GitHub Actions</th><td>コード・IaCの静的検証と回帰テストを行う。目標構成では本番環境への自動デプロイまで自動化する。</td></tr>
+<tr><th scope="row">Terraform</th><td><budoux-ja>OCIのVM・ネットワーク・NSGとCloudflare設定。既存の独立したState境界を維持する。</budoux-ja></td></tr>
+<tr><th scope="row">Ansible</th><td><budoux-ja>共通OS設定、Control、Runnerの3 Roleに集約し、Docker Engine、コンテナ設定、Rootless Dockerなどの実行環境も管理する方針。通常構築・監査・DB復旧を独立した入口に整理する。</budoux-ja></td></tr>
+<tr><th scope="row">Mastra Factory</th><td><budoux-ja>ControlのDockerコンテナ上で稼働し、標準DockerFactorySandboxを通じてRunnerの開発ジョブを制御する。独自の開発実行エンジンを設けない。</budoux-ja></td></tr>
+<tr><th scope="row">Docker / BuildKit</th><td><budoux-ja>ControlではMastra FactoryとPostgreSQLを個別のDockerコンテナで稼働させる。RunnerではRootless Dockerで開発・テスト用コンテナを実行し、BuildKitでイメージを構築する。コンテナ構成と依存関係はIaCで管理する。</budoux-ja></td></tr>
+<tr><th scope="row">GitHub Actions</th><td><budoux-ja>コード・IaCの静的検証と回帰テストを行う。目標構成では本番環境への自動デプロイまで自動化する。</budoux-ja></td></tr>
 </tbody></table>
 </section>
 
 <section class="section" aria-labelledby="learning">
-<h2 id="learning">06 / 技術的課題と学び</h2>
+<h2 id="learning"><budoux-ja>06 / 技術的課題と学び</budoux-ja></h2>
 <div class="learning-grid">
 <article class="card">
 <div class="number">01 — NETWORK &amp; TLS</div>
-<h3>安全なリモートDocker API接続</h3>
-<p>Docker SDKとTLS接続の互換性に関する課題を調査し、stunnelと専用Unix socketを組み合わせる方式を採用。管理APIを直接公開せず、ControlとRunner間を相互認証で接続する構成を検証した。</p>
+<h3><budoux-ja>安全なリモートDocker API接続</budoux-ja></h3>
+<p><budoux-ja>Docker SDKとTLS接続の互換性に関する課題を調査し、stunnelと専用Unix socketを組み合わせる方式を採用。管理APIを直接公開せず、ControlとRunner間を相互認証で接続する構成を検証した。</budoux-ja></p>
 </article>
 <article class="card">
 <div class="number">02 — SANDBOX &amp; SECURITY</div>
-<h3>開発実行環境の隔離</h3>
-<p>Rootless Docker、権限制限、Squidによる外部通信制御を組み合わせ、AIが実行する開発コードの権限と通信範囲を制限。内部宛先や直接通信の拒否などを検証し、コンテナとネットワークの境界について理解を深めた。</p>
+<h3><budoux-ja>開発実行環境の隔離</budoux-ja></h3>
+<p><budoux-ja>Rootless Docker、権限制限、Squidによる外部通信制御を組み合わせ、AIが実行する開発コードの権限と通信範囲を制限。内部宛先や直接通信の拒否などを検証し、コンテナとネットワークの境界について理解を深めた。</budoux-ja></p>
 </article>
 <article class="card">
 <div class="number">03 — IaC &amp; MAINTAINABILITY</div>
-<h3>IaCによる再現性と安全な変更管理</h3>
-<p>TerraformのStateとリソースアドレスの関係を学び、既存のクラウド資源を意図せず再作成しないための構成管理を検討。Ansibleでは冪等性や設定の依存関係を意識して設計し、変更前の差分確認やCIによる検証を通じて、手作業に依存しない再現性のあるインフラ構築を目指している。</p>
+<h3><budoux-ja>IaCによる再現性と安全な変更管理</budoux-ja></h3>
+<p><budoux-ja>TerraformのStateとリソースアドレスの関係を学び、既存のクラウド資源を意図せず再作成しないための構成管理を検討。Ansibleでは冪等性や設定の依存関係を意識して設計し、変更前の差分確認やCIによる検証を通じて、手作業に依存しない再現性のあるインフラ構築を目指している。</budoux-ja></p>
 </article>
 <article class="card">
 <div class="number">04 — RESOURCE &amp; OPERATIONS</div>
-<h3>リソース制約と運用設計</h3>
-<p>OCIの無料枠を活用し、各1 OCPU・4 GB RAMのVM 2台で制御系と実行系を構築。PostgreSQLの暗号化バックアップと隔離環境への復元を検証し、限られたリソースでの運用とデータ保全を学んだ。</p>
+<h3><budoux-ja>リソース制約と運用設計</budoux-ja></h3>
+<p><budoux-ja>OCIの無料枠を活用し、各1 OCPU・4 GB RAMのVM 2台で制御系と実行系を構築。PostgreSQLの暗号化バックアップと隔離環境への復元を検証し、限られたリソースでの運用とデータ保全を学んだ。</budoux-ja></p>
 </article>
 </div>
 </section>
 
-<footer><p>Software Factory</p><p>構成図は設計の説明用であり、稼働環境の設定値や秘密情報を示すものではありません。</p><p>デザイン参考：<a href="https://design.digital.go.jp/dads/">デジタル庁デザインシステムβ版</a>（基本デザインを参考に独自のスタイルを適用）</p></footer>
+<footer><p>Software Factory</p><p><budoux-ja>構成図は設計の説明用であり、稼働環境の設定値や秘密情報を示すものではありません。</budoux-ja></p><p>デザイン参考：<a href="https://design.digital.go.jp/dads/">デジタル庁デザインシステムβ版</a>（基本デザインを参考に独自のスタイルを適用）</p></footer>
 </main>
 </body>
 </html>
