@@ -46,7 +46,7 @@ p{margin:0 0 var(--space-2)}
 :is(.desktop,.mobile-diagram) .boundary{fill:#f7f8fc;stroke:var(--boundary-color);stroke-width:1.5;stroke-dasharray:4 3}
 :is(.desktop,.mobile-diagram) .cloud{fill:#fafafa;stroke:var(--boundary-color);stroke-width:1.5;stroke-dasharray:7 5}
 :is(.desktop,.mobile-diagram) .flow{stroke:var(--flow-color);stroke-width:2;fill:none;marker-end:url(#arrow)}
-:is(.desktop,.mobile-diagram) .tls{stroke:var(--tls-color);stroke-width:3;stroke-dasharray:9 3 2 3;fill:none;marker-start:url(#arrow-tls);marker-end:url(#arrow-tls)}
+:is(.desktop,.mobile-diagram) .tls{stroke:var(--tls-color);stroke-width:3;stroke-dasharray:9 3 2 3;fill:none;marker-end:url(#arrow-tls)}
 :is(.desktop,.mobile-diagram) .backup{stroke:var(--backup-color);stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#arrow-backup)}
 .legend{font-size:14px;color:var(--muted);padding:var(--space-2) 0 0;border-top:1px solid var(--line)}
 .legend span{display:inline-flex;align-items:center;gap:var(--space-1)}
@@ -72,7 +72,7 @@ figcaption{color:var(--muted);font-size:14px;margin-top:var(--space-2)}
 .mobile-diagram .tiny{font-size:9px}
 .mobile-diagram .tls-label{font-size:12px;font-weight:700;fill:var(--tls-color)}
 .mobile-diagram .flow{stroke-width:1.7;marker-end:url(#mobile-arrow)}
-.mobile-diagram .tls{stroke-width:2.5;marker-start:url(#mobile-arrow-tls);marker-end:url(#mobile-arrow-tls)}
+.mobile-diagram .tls{stroke-width:2.5;marker-end:url(#mobile-arrow-tls)}
 .mobile-diagram .backup{stroke-width:1.7;marker-end:url(#mobile-arrow-backup)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .card{border:1px solid var(--line);background:var(--paper);padding:var(--space-3);border-radius:8px}
@@ -227,7 +227,7 @@ footer p{margin:0 0 var(--space-1)}
 </svg>
 <div class="legend" aria-label="凡例">
 <span class="legend-logical"><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="logical" d="M1 8H43" fill="none"/></svg>論理通信</span>
-<span class="legend-mutual-tls"><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="mutual-tls" d="M4 8H40" fill="none"/><path d="M10 3L3 8L10 13 M34 3L41 8L34 13" fill="none" stroke="var(--tls-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>相互TLS</span>
+<span class="legend-mutual-tls"><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="mutual-tls" d="M1 8H43" fill="none"/></svg>mTLS（相互認証）</span>
 <span class="legend-backup-line"><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><path class="backup-line" d="M1 8H43" fill="none"/></svg>バックアップ経路</span>
 <span class="legend-zone-boundary"><svg class="legend-swatch" viewBox="0 0 44 16" aria-hidden="true"><rect class="zone-boundary" x="5" y="1" width="34" height="14" rx="2"/></svg>管理・実行境界</span>
 </div>
